@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Saya - Studio_Digital.ID</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon" data-store-logo>💻</span>
+      <span data-store-name>Studio_Digital.ID</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Toko</a>
+      <a href="orders.html">Pesanan Saya</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <div id="authArea"></div>
+      
+    </div>
+  </header>
+  <main class="page-shell">
+    <section class="page-header">
+      <div class="page-title"><p class="section-label">Customer Area</p><h1>Pesanan Saya</h1><p>Lihat riwayat pesanan.</p></div>
+      <a href="index.html" class="btn btn-primary">Belanja Lagi</a>
+    </section>
+    <section class="order-list" id="myOrderList"><div class="loading">Memuat pesanan...</div></section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="js/api.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

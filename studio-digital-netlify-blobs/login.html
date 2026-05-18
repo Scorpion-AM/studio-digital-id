@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Studio_Digital.ID</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand"><span class="brand-icon" data-store-logo>💻</span><span data-store-name>Studio_Digital.ID</span></a>
+    <nav class="nav-links"><a href="index.html">Toko</a><a href="register.html">Register</a></nav>
+  </header>
+  <main class="auth-page">
+    <section class="auth-card">
+      <h1>Login Akun</h1>
+      <p>Masuk ke dashboard atau area pembeli.</p>
+      <form id="loginForm" class="auth-form">
+        <label>Email<input type="email" id="email" required></label>
+        <label>Password<input type="password" id="password" required></label>
+        <button class="btn btn-primary full-width">Login</button>
+      </form>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

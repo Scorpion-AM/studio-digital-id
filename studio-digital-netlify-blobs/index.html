@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio_Digital.ID</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon" data-store-logo>💻</span>
+      <span data-store-name>Studio_Digital.ID</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Toko</a>
+      <a href="orders.html">Pesanan Saya</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <div id="authArea"></div>
+      <button class="cart-button btn btn-dark" id="openCart">Keranjang <span id="cartCount">0</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow" id="heroLabel"></p>
+        <h1 id="heroTitle">Memuat...</h1>
+        <p class="hero-text" id="heroDescription"></p>
+        <div class="hero-actions">
+          <a href="#produk" class="btn btn-primary">Lihat Produk</a>
+          <button class="btn btn-secondary" id="applyPromoHero">Pakai Promo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-strip" id="promoStrip">
+      <div>
+        <strong id="promoTitle"></strong><br>
+        <span id="promoText"></span>
+      </div>
+      <button class="btn btn-small" id="applyPromo">Aktifkan Promo</button>
+    </section>
+
+    <section class="toolbar" id="produk">
+      <div>
+        <p class="section-label">Katalog Produk</p>
+        <h2>Produk & Jasa Pilihan</h2>
+      </div>
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="Cari produk...">
+        <select id="categoryFilter"></select>
+        <select id="sortFilter">
+          <option value="default">Urutan Default</option>
+          <option value="low-high">Harga Termurah</option>
+          <option value="high-low">Harga Termahal</option>
+          <option value="rating">Rating Tertinggi</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="product-grid" id="productGrid">
+      <div class="loading">Memuat produk...</div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h2>Keranjang</h2>
+      <button class="icon-button" id="closeCart">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary">
+      <div class="summary-row"><span>Subtotal</span><strong id="subtotal">Rp0</strong></div>
+      <div class="summary-row"><span>Diskon</span><strong id="discount">Rp0</strong></div>
+      <div class="summary-row total"><span>Total</span><strong id="grandTotal">Rp0</strong></div>
+      <form id="checkoutForm" class="checkout-form">
+        <label>Nama Pembeli<input id="buyerName" required></label>
+        <label>Email<input id="buyerEmail" type="email" required></label>
+        <label>WhatsApp<input id="buyerPhone" required></label>
+        <label>Metode Pembayaran<select id="paymentMethod"></select></label>
+        <label>Alamat<textarea id="buyerAddress" required></textarea></label>
+        <button class="btn btn-primary full-width" id="checkoutButton">Checkout</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast"></div>
+  <footer class="footer"><strong data-store-name>Studio_Digital.ID</strong><p id="footerText"></p></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

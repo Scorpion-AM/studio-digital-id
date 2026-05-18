@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Studio_Digital.ID</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon" data-store-logo>💻</span>
+      <span data-store-name>Studio_Digital.ID</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Toko</a>
+      <a href="orders.html">Pesanan Saya</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <div id="authArea"></div>
+      
+    </div>
+  </header>
+  <main class="page-shell">
+    <section class="page-header">
+      <div class="page-title"><p class="section-label">Admin Area</p><h1>Admin Dashboard</h1><p>Edit data lalu klik Simpan. Perubahan tersimpan online dan tampil untuk semua pengunjung.</p></div>
+      <a href="index.html" class="btn btn-primary">Lihat Toko</a>
+    </section>
+
+    <section class="metric-grid" id="metricGrid"></section>
+
+    <section class="admin-tabs">
+      <button class="active" data-tab="settings">Pengaturan Toko</button>
+      <button data-tab="products">Produk</button>
+      <button data-tab="orders">Pesanan</button>
+      <button data-tab="users">User</button>
+      <button data-tab="system">Sistem</button>
+    </section>
+
+    <section class="dashboard-section active" id="settingsSection">
+      <div class="panel">
+        <div class="panel-header"><h2>Pengaturan Toko</h2></div>
+        <form id="settingsForm" class="product-form">
+          <div class="form-grid">
+            <label>Nama Toko<input id="storeName" required></label>
+            <label>Logo Emoji<input id="logo" required></label>
+            <label>Upload Logo<input type="file" id="logoFile" accept="image/*"><input type="hidden" id="logoImage"></label>
+            <div><div class="image-preview" id="logoPreview">Belum ada logo gambar.</div><button type="button" class="btn btn-secondary btn-small" id="clearLogo">Hapus Logo Gambar</button></div>
+            <label>Label Hero<input id="heroLabel"></label>
+            <label>Judul Promo<input id="promoTitle"></label>
+            <label>Diskon Promo (%)<input id="promoRate" type="number"></label>
+            <label>Minimal Belanja Promo<input id="promoMinPurchase" type="number"></label>
+          </div>
+          <label>Judul Homepage<textarea id="heroTitle"></textarea></label>
+          <label>Deskripsi Homepage<textarea id="heroDescription"></textarea></label>
+          <label>Teks Promo<textarea id="promoText"></textarea></label>
+          <label>Footer Text<textarea id="footerText"></textarea></label>
+          <div class="switch-grid">
+            <label class="switch-card">Promo Aktif<input id="promoActive" type="checkbox"></label>
+            <label class="switch-card">Checkout Aktif<input id="checkoutEnabled" type="checkbox"></label>
+            <label class="switch-card">Register Aktif<input id="registerEnabled" type="checkbox"></label>
+            <label class="switch-card">Tampilkan Rating<input id="showRating" type="checkbox"></label>
+            <label class="switch-card">Tampilkan Stok<input id="showStock" type="checkbox"></label>
+            <label class="switch-card">Guest Checkout<input id="allowGuestCheckout" type="checkbox"></label>
+          </div>
+          <div class="form-grid-3">
+            <label>Kategori<textarea id="categories"></textarea></label>
+            <label>Metode Pembayaran<textarea id="paymentMethods"></textarea></label>
+            <label>Status Pesanan<textarea id="orderStatuses"></textarea></label>
+          </div>
+          <button class="btn btn-primary">Simpan Pengaturan</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="productsSection">
+      <div class="panel">
+        <div class="panel-header"><h2 id="productFormTitle">Tambah Produk</h2><button class="btn btn-secondary btn-small" id="resetProductForm">Reset</button></div>
+        <form id="productForm" class="product-form">
+          <input type="hidden" id="productId">
+          <div class="form-grid">
+            <label>Nama Produk<input id="productName" required></label>
+            <label>Kategori<select id="productCategory"></select></label>
+            <label>Harga<input id="productPrice" type="number" required></label>
+            <label>Stok<input id="productStock" type="number" required></label>
+            <label>Rating<input id="productRating" type="number" step="0.1" required></label>
+            <label>Emoji<input id="productEmoji"></label>
+            <label>Upload Foto Produk<input type="file" id="productFile" accept="image/*"><input type="hidden" id="productImage"></label>
+            <div><div class="image-preview" id="productPreview">Belum ada foto produk.</div><button type="button" class="btn btn-secondary btn-small" id="clearProductImage">Hapus Foto</button></div>
+          </div>
+          <label>Deskripsi<textarea id="productDescription" required></textarea></label>
+          <button class="btn btn-primary">Simpan Produk</button>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h2>Daftar Produk</h2><input id="productSearch" placeholder="Cari produk..."></div>
+        <div class="table-wrap"><table><thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Rating</th><th>Aksi</th></tr></thead><tbody id="productsTable"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="ordersSection">
+      <div class="panel"><div class="panel-header"><h2>Filter Pesanan</h2></div><div class="controls"><input id="orderSearch" placeholder="Cari pesanan..."><select id="orderStatusFilter"></select></div></div>
+      <div class="order-list" id="adminOrderList"></div>
+    </section>
+
+    <section class="dashboard-section" id="usersSection">
+      <div class="panel">
+        <div class="panel-header"><h2 id="userFormTitle">Tambah User</h2><button class="btn btn-secondary btn-small" id="resetUserForm">Reset</button></div>
+        <form id="userForm" class="product-form">
+          <input type="hidden" id="userId">
+          <div class="form-grid">
+            <label>Nama<input id="userName" required></label>
+            <label>Email<input id="userEmail" type="email" required></label>
+            <label>Password<input id="userPassword" type="text"></label>
+            <label>Role<select id="userRole"><option value="customer">Customer</option><option value="admin">Admin</option></select></label>
+            <label>WhatsApp<input id="userPhone"></label>
+            <label>Alamat<input id="userAddress"></label>
+          </div>
+          <button class="btn btn-primary">Simpan User</button>
+        </form>
+      </div>
+      <div class="panel"><div class="panel-header"><h2>Daftar User</h2></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>WhatsApp</th><th>Aksi</th></tr></thead><tbody id="usersTable"></tbody></table></div></div>
+    </section>
+
+    <section class="dashboard-section" id="systemSection">
+      <div class="panel">
+        <h2>Sistem</h2>
+        <p class="order-meta">Reset akan mengembalikan data awal di Netlify Blobs.</p>
+        <button class="btn btn-danger" id="resetOnlineData">Reset Data Online</button>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
