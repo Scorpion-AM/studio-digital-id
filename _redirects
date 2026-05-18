@@ -1,0 +1,7 @@
+/api /.netlify/functions/api 200
+/home /index.html 200
+/toko /index.html 200
+/admin-dashboard /admin.html 200
+/pesanan /orders.html 200
+/login-akun /login.html 200
+/daftar /register.html 200
